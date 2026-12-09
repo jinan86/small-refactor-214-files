@@ -27,6 +27,11 @@ def main() -> int:
     if "\n" in text or "\r" in text:
         print("entry must be a single line", file=sys.stderr)
         return 1
+    if "214" not in text:
+        # The brief is the joke: a 'small refactor' that touched 214 files.
+        # A line that lost the 214 would lose the whole premise.
+        print("entry must mention the 214 files", file=sys.stderr)
+        return 1
 
     out_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     parent = os.path.dirname(out_path)
